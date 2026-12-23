@@ -298,8 +298,6 @@ if (!isTouch) {
   window.addEventListener("mousemove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
   document.addEventListener("mouseover", (e) => {
     const view = e.target.closest("[data-cursor='view']");
-    if (view) follower.querySelector("span").textContent = view.dataset.cursorLabel || "View";
-    follower.classList.toggle("alt", !!(view && view.dataset.cursorLabel));
     const hover = e.target.closest("a, button, input, textarea, label, .tool");
     follower.classList.toggle("view", !!view);
     follower.classList.toggle("hover", !view && !!hover);
