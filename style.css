@@ -15,7 +15,7 @@
   --accent-soft: rgba(255, 90, 31, 0.12);
   --green: #1f8a5b;           /* a little Kerala green */
 
-  --f-display: "Syne", sans-serif;
+  --f-display: "Sora", sans-serif;
   --f-body: "Manrope", sans-serif;
   --f-serif: "Instrument Serif", serif;
 
@@ -293,7 +293,7 @@ body.loaded .hero-anim { opacity: 1; transform: none; }
 .hero__name {
   display: flex; margin: 0.4rem 0 0.3rem -0.04em;
   font-family: var(--f-display); font-weight: 800;
-  font-size: clamp(4rem, 11vw, 12.5rem); line-height: 0.85; letter-spacing: -0.04em;
+  font-size: clamp(4.5rem, 13vw, 14rem); line-height: 0.85; letter-spacing: -0.045em;
 }
 .hero__name .ch { display: inline-block; overflow: hidden; padding-bottom: 0.04em; }
 .hero__name .ch span {

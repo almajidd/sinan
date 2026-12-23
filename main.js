@@ -5,8 +5,8 @@
 
 /* ---------- 1. YOUR DETAILS (edit these) ---------- */
 const CONFIG = {
-  whatsapp: "919876543210",        // WhatsApp number with country code, no "+" or spaces
-  email: "hello@sinan.design",     // your email address
+  whatsapp: "917510744344",        // WhatsApp number with country code, no "+" or spaces
+  email: "sinan99faizal@gmail.com",     // your email address
 };
 
 /* ---------- 2. SERVICES (cards + modal content) ---------- */
