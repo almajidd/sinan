@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sinan — Graphic Designer | Kerala, India</title>
+  <meta name="description" content="Sinan is a graphic designer based in Kerala, India — posters, logos, packaging, labels, brochures, visiting cards and menu cards." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="loading">
+
+  <!-- ================= PRELOADER ================= -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__top">
+      <span>Portfolio ©2026</span>
+      <span>Graphic Designer — Kerala</span>
+    </div>
+    <div class="preloader__bottom">
+      <div class="preloader__name">
+        <span style="--i:0">S</span><span style="--i:1">I</span><span style="--i:2">N</span><span style="--i:3">A</span><span style="--i:4">N</span>
+      </div>
+      <div class="preloader__count">0</div>
+    </div>
+    <div class="preloader__bar"><span></span></div>
+  </div>
+
+  <!-- Custom cursor + scroll progress -->
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-f" aria-hidden="true"><span>View</span></div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="nav">
+    <a href="#home" class="logo">sinan<span>.</span></a>
+
+    <nav>
+      <ul class="nav__links">
+        <li><a href="#about" class="nav__link" data-text="About"><span>About</span></a></li>
+        <li><a href="#services" class="nav__link" data-text="Services"><span>Services</span></a></li>
+        <li><a href="#works" class="nav__link" data-text="Works"><span>Works</span></a></li>
+        <li><a href="#contact" class="nav__link" data-text="Contact"><span>Contact</span></a></li>
+      </ul>
+    </nav>
+
+    <a href="#contact" class="btn btn--sm nav__cta magnetic">Let's Talk
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+    </a>
+
+    <button class="burger" aria-label="Open menu"><span></span><span></span></button>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mmenu">
+    <a href="#home"><small>00</small>Home</a>
+    <a href="#about"><small>01</small>About</a>
+    <a href="#services"><small>02</small>Services</a>
+    <a href="#works"><small>03</small>Works</a>
+    <a href="#contact"><small>04</small>Contact</a>
+    <p class="mmenu__foot">Kerala, India — Available for freelance</p>
+  </div>
+
+  <main>
+
+    <!-- ================= 1. HERO ================= -->
+    <section id="home" class="hero">
+      <div class="hero__bg">
+        <div class="hero__grid"></div>
+        <div class="blob blob--1"></div>
+        <div class="blob blob--2"></div>
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__hello hero-anim" style="--d:.1s"><span class="hline"></span>Hello, I'm</p>
+
+        <h1 class="hero__name" aria-label="Sinan">
+          <span class="ch"><span style="--i:0">S</span></span><span class="ch"><span style="--i:1">I</span></span><span class="ch"><span style="--i:2">N</span></span><span class="ch"><span style="--i:3">A</span></span><span class="ch"><span style="--i:4">N</span></span>
+        </h1>
+
+        <h2 class="hero__role hero-anim" style="--d:.55s"><span class="outline">Graphic</span> <em>Designer</em></h2>
+
+        <p class="hero__desc hero-anim" style="--d:.7s">
+          A Kerala based graphic designer crafting bold posters, timeless logos and
+          packaging that people pick up, remember and love.
+        </p>
+
+        <div class="hero__actions hero-anim" style="--d:.85s">
+          <a href="#works" class="btn btn--fill magnetic">View My Works
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+          <a href="#contact" class="btn magnetic">Hire Me</a>
+        </div>
+      </div>
+
+      <div class="hero__visual" data-cursor="view" data-cursor-label="Hello! 👋">
+        <div class="hero__frame-line"></div>
+        <!-- Arch frame: the photo sits inside it -->
+        <div class="hero__frame">
+          <img class="hero__person" src="assets/images/sinan-cutout.png" alt="Sinan — Graphic designer from Kerala" />
+        </div>
+        <!-- Same photo again, showing only the head, so the hair comes out over the arch -->
+        <img class="hero__person hero__person--pop" src="assets/images/sinan-cutout.png" alt="" aria-hidden="true" />
+
+        <a href="#works" class="badge" aria-label="See my works">
+          <svg class="badge__text" viewBox="0 0 120 120">
+            <defs><path id="circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
+            <text><textPath href="#circle">GRAPHIC DESIGNER • KERALA • INDIA • </textPath></text>
+          </svg>
+          <svg class="badge__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 8v9H8"/></svg>
+        </a>
+
+        <span class="chip chip--1">✦ Logo Design</span>
+        <span class="chip chip--2">✦ Posters</span>
+        <span class="chip chip--3">✦ Packaging</span>
+      </div>
+
+      <div class="hero__bottom hero-anim" style="--d:1s">
+        <span>📍 Based in Kerala, India</span>
+        <a href="#about" class="scroll-ind"><span class="scroll-ind__line"></span>Scroll to explore</a>
+        <span>Available for freelance — 2026</span>
+      </div>
+    </section>
+
+    <!-- ================= MARQUEE ================= -->
+    <div class="tapes" aria-hidden="true">
+      <div class="tape tape--a">
+        <div class="tape__row" data-dir="1">
+          <span>Poster Design <i>✦</i></span><span>Logo Design <i>✦</i></span><span>Box Packaging <i>✦</i></span><span>Labeling <i>✦</i></span><span>Brochure <i>✦</i></span><span>Envelope <i>✦</i></span><span>Visiting Card <i>✦</i></span><span>Menu Card <i>✦</i></span>
+        </div>
+      </div>
+      <div class="tape tape--b">
+        <div class="tape__row" data-dir="-1">
+          <span>Creative <i>✦</i></span><span>Bold <i>✦</i></span><span>Memorable <i>✦</i></span><span>Made in Kerala <i>✦</i></span><span>Creative <i>✦</i></span><span>Bold <i>✦</i></span><span>Memorable <i>✦</i></span><span>Made in Kerala <i>✦</i></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 2. ABOUT ================= -->
+    <section id="about" class="section about">
+      <p class="label" data-reveal><b>(01)</b> — About me</p>
+
+      <p class="about__statement" data-fill>
+        I'm Sinan, a graphic designer from <span class="hl">God's Own Country</span> — turning ideas into
+        <span class="hl">bold visuals</span> that speak, sell and stay in people's memory.
+      </p>
+
+      <div class="about__grid">
+        <div class="about__media" data-speed="-0.06">
+          <div class="about__img img-reveal">
+            <!-- Put a second photo at images/about.jpg -->
+            <img src="assets/images/about.jpg"
+                 data-fallback="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80"
+                 alt="Sinan at work" />
+          </div>
+          <div class="about__exp" data-reveal="scale" style="--d:.4s">
+            <strong>5+</strong><span>Years of<br/>experience</span>
+          </div>
+        </div>
+
+        <div class="about__text">
+          <h3 class="title title--md" data-split>Design that tells <em>your</em> story.</h3>
+          <p data-reveal style="--d:.1s">
+            Hi! I'm <strong>Sinan</strong>, a passionate graphic designer based in <strong>Kerala, India</strong>.
+            For over five years I've been helping startups, restaurants, local shops and growing brands
+            find their visual voice — from the first logo sketch to the final printed box.
+          </p>
+          <p data-reveal style="--d:.2s">
+            I blend clean modern design with the colour and culture of Kerala. Every project starts
+            with listening to you, and ends with a design that's ready for print, web and social media.
+          </p>
+
+          <div class="stats" data-reveal style="--d:.3s">
+            <div class="stat"><div class="stat__num"><span data-count="5">0</span><sup>+</sup></div><p>Years experience</p></div>
+            <div class="stat"><div class="stat__num"><span data-count="350">0</span><sup>+</sup></div><p>Projects completed</p></div>
+            <div class="stat"><div class="stat__num"><span data-count="180">0</span><sup>+</sup></div><p>Happy clients</p></div>
+            <div class="stat"><div class="stat__num"><span data-count="100">0</span><sup>%</sup></div><p>Client satisfaction</p></div>
+          </div>
+
+          <div class="tools" data-reveal style="--d:.4s">
+            <span class="tool">Adobe Photoshop</span>
+            <span class="tool">Adobe Illustrator</span>
+            <span class="tool">InDesign</span>
+            <span class="tool">CorelDRAW</span>
+            <span class="tool">Figma</span>
+            <span class="tool">Canva</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. SERVICES ================= -->
+    <section id="services" class="section services">
+      <div class="services__head">
+        <div>
+          <p class="label" data-reveal><b>(02)</b> — Services</p>
+          <h2 class="title" data-split>What I can <em>design</em> for you</h2>
+        </div>
+        <p class="services__intro" data-reveal style="--d:.2s">
+          Eight core services, one goal — making your brand impossible to ignore.
+          Tap any card to see details, pricing and send an enquiry.
+        </p>
+      </div>
+
+      <!-- Cards are generated from the SERVICES list in script.js -->
+      <div class="services__grid"></div>
+
+      <a href="#contact" class="services__cta" data-reveal>
+        <span>Have a custom project in mind?</span>
+        <strong>Let's talk about it</strong>
+        <span class="services__cta-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+        </span>
+      </a>
+    </section>
+
+    <!-- ================= 4. WORKS ================= -->
+    <section id="works" class="works">
+      <div class="works__sticky">
+        <div class="works__track">
+          <div class="works__intro">
+            <p class="label"><b>(03)</b> — Portfolio</p>
+            <h2 class="title">Selected <em>works</em></h2>
+            <p>A few recent projects for clients across Kerala and beyond. Click any work to see it bigger.</p>
+            <span class="works__hint">Keep scrolling <i>→</i></span>
+          </div>
+          <!-- Work cards are generated from the WORKS list in script.js -->
+        </div>
+
+        <div class="works__progress"><span></span></div>
+        <div class="works__count"><span class="works__current">01</span> / <span class="works__total">08</span></div>
+      </div>
+    </section>
+
+    <!-- ================= 5. CONTACT ================= -->
+    <section id="contact" class="section contact">
+      <p class="label" data-reveal><b>(04)</b> — Contact</p>
+      <h2 class="title contact__title" data-split>Let's create something <em>amazing</em> together.</h2>
+
+      <div class="contact__grid">
+        <div class="contact__info">
+          <p class="contact__lead" data-reveal>
+            Got a project, an idea or just want to say hi? Fill the form or reach me directly —
+            I usually reply within a few hours.
+          </p>
+
+          <ul class="c-list">
+            <li data-reveal style="--d:.05s">
+              <span class="c-list__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 6.5 9-6.5"/></svg></span>
+              <div><small>Email</small><a href="mailto:hello@sinan.design" class="js-email">hello@sinan.design</a></div>
+            </li>
+            <li data-reveal style="--d:.1s">
+              <span class="c-list__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3.5h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.6 6.6l1.4-2.3 4.5 1.8V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5z"/></svg></span>
+              <div><small>Phone / WhatsApp</small><a href="tel:+919876543210">+91 98765 43210</a></div>
+            </li>
+            <li data-reveal style="--d:.15s">
+              <span class="c-list__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+              <div><small>Location</small><span>Kerala, India</span></div>
+            </li>
+          </ul>
+
+          <div class="socials" data-reveal style="--d:.2s">
+            <a href="#" target="_blank" rel="noopener">Instagram ↗</a>
+            <a href="#" target="_blank" rel="noopener">Behance ↗</a>
+            <a href="#" target="_blank" rel="noopener">Dribbble ↗</a>
+            <a href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+        </div>
+
+        <form class="contact__form" id="contactForm" data-reveal="right" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <input type="text" id="cName" name="name" placeholder=" " required />
+              <label for="cName">Your name *</label>
+            </div>
+            <div class="field">
+              <input type="text" id="cContact" name="contact" placeholder=" " required />
+              <label for="cContact">Email or phone *</label>
+            </div>
+          </div>
+
+          <p class="form-label">I'm interested in…</p>
+          <div class="choices" id="serviceChoices"><!-- filled by script.js --></div>
+
+          <p class="form-label">Budget</p>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="budget" value="Under ₹2,000" /><span>Under ₹2k</span></label>
+            <label class="choice"><input type="radio" name="budget" value="₹2,000 – ₹5,000" /><span>₹2k – 5k</span></label>
+            <label class="choice"><input type="radio" name="budget" value="₹5,000 – ₹15,000" /><span>₹5k – 15k</span></label>
+            <label class="choice"><input type="radio" name="budget" value="₹15,000+" /><span>₹15k +</span></label>
+          </div>
+
+          <div class="field">
+            <textarea id="cMsg" name="message" rows="4" placeholder=" " required></textarea>
+            <label for="cMsg">Tell me about your project *</label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--fill magnetic" value="whatsapp">Send on WhatsApp
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+            </button>
+            <button type="submit" class="btn magnetic" value="email">Send by Email</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="#home" class="logo">sinan<span>.</span></a>
+        <p>Graphic designer based in Kerala, India — creating posters, logos, packaging and print designs that make brands stand out.</p>
+        <div class="footer__social">
+          <a href="#" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" target="_blank" rel="noopener" aria-label="Behance">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.2 11.4c.9-.4 1.4-1.2 1.4-2.2C9.6 7.3 8.2 6.5 6.4 6.5H2v11h4.6c1.9 0 3.6-.9 3.6-3 0-1.3-.7-2.6-2-3.1zM4.3 8.4h1.9c.7 0 1.3.2 1.3 1s-.5 1.1-1.2 1.1h-2zm2.1 7.2H4.3v-3h2.2c.9 0 1.5.4 1.5 1.5 0 1.1-.7 1.5-1.6 1.5zM15.4 7.2h4.4v1.1h-4.4zM17.7 9.6c-2.3 0-3.9 1.7-3.9 4s1.5 3.9 3.9 3.9c1.8 0 3-.8 3.6-2.6h-1.9c-.2.6-.9 1-1.6 1-1.2 0-1.8-.7-1.8-1.9h5.4c.2-2.5-1.2-4.4-3.7-4.4zm-1.7 3.1c.1-1 .7-1.6 1.7-1.6s1.5.6 1.6 1.6z"/></svg>
+          </a>
+          <a href="#" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3zM9.5 9.5h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 4 0 4.4 2.6 4.4 6v5.3h-4v-4.7c0-1.2 0-2.7-1.7-2.7s-2 1.3-2 2.6v4.8h-4z"/></svg>
+          </a>
+          <a href="https://wa.me/919876543210" target="_blank" rel="noopener" aria-label="WhatsApp" class="js-wa">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#works">Works</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Poster Design</a></li>
+          <li><a href="#services">Logo Design</a></li>
+          <li><a href="#services">Box Packaging</a></li>
+          <li><a href="#services">Labeling &amp; Brochure</a></li>
+          <li><a href="#services">Visiting &amp; Menu Cards</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@sinan.design" class="js-email">hello@sinan.design</a></li>
+          <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          <li><span>Kerala, India</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© <span class="year">2026</span> Sinan. All rights reserved.</span>
+      <button class="to-top" aria-label="Back to top">Back to top
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ================= SERVICE MODAL ================= -->
+  <div class="modal" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__panel">
+      <button class="modal__close" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+
+      <div class="modal__info">
+        <div class="modal__icon"></div>
+        <p class="label"><b class="modal__num">01</b> — Service</p>
+        <h3 class="modal__title" id="mTitle">Poster Design</h3>
+        <p class="modal__desc"></p>
+        <ul class="modal__features"></ul>
+        <div class="modal__meta">
+          <div><small>Delivery</small><strong class="modal__delivery"></strong></div>
+          <div><small>Starting from</small><strong class="modal__price"></strong></div>
+        </div>
+      </div>
+
+      <form class="modal__form" id="modalForm" novalidate>
+        <h4>Get a quote</h4>
+        <p>Send a quick enquiry — I'll get back to you soon.</p>
+        <div class="field">
+          <input type="text" id="mName" name="name" placeholder=" " required />
+          <label for="mName">Your name *</label>
+        </div>
+        <div class="field">
+          <input type="tel" id="mPhone" name="phone" placeholder=" " required />
+          <label for="mPhone">Phone number *</label>
+        </div>
+        <div class="field">
+          <textarea id="mMsg" name="message" rows="3" placeholder=" "></textarea>
+          <label for="mMsg">Project details</label>
+        </div>
+        <button type="submit" class="btn btn--fill btn--block">Send Enquiry
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+        </button>
+        <a href="#contact" class="modal__link" data-close>Or open the full contact page →</a>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= WORK LIGHTBOX ================= -->
+  <div class="modal lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="modal__overlay" data-close></div>
+    <div class="lightbox__panel">
+      <button class="modal__close" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <img class="lightbox__img" src="" alt="" />
+      <div class="lightbox__cap">
+        <div><small class="lightbox__cat"></small><h3 class="lightbox__title"></h3></div>
+        <p class="lightbox__desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" role="status"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
