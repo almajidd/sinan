@@ -544,7 +544,15 @@ function validate(form) {
 }
 
 function sendWhatsApp(text) {
-  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (isMobile) {                       // phones: open the WhatsApp app directly
+    window.location.href = url;
+    return;
+  }
+  const win = window.open(url, "_blank"); // computers: new tab (WhatsApp Web / Desktop)
+  if (win) win.opener = null;
+  else window.location.href = url;      // pop-up blocked → open in this tab instead
 }
 
 $("#modalForm").addEventListener("submit", (e) => {
@@ -559,7 +567,7 @@ Name: ${f.name.value}
 Phone: ${f.phone.value}
 Details: ${f.message.value || "-"}`;
   sendWhatsApp(text);
-  toast("Opening WhatsApp… thank you! 🎉");
+  toast("WhatsApp is opening — tap Send to deliver your enquiry ✅");
   f.reset();
   closeModal(serviceModal);
 });
@@ -571,22 +579,17 @@ $("#contactForm").addEventListener("submit", (e) => {
   const services = $$("input[name='services']:checked", f).map((c) => c.value).join(", ") || "Not specified";
   const budget = (f.querySelector("input[name='budget']:checked") || {}).value || "Not specified";
   const body =
-`Hi Sinan,
+`Hi Sinan! 👋 New enquiry from your website
 
 Name: ${f.name.value}
-Contact: ${f.contact.value}
+Phone / Email: ${f.contact.value}
 Services: ${services}
 Budget: ${budget}
 
 ${f.message.value}`;
 
-  if (e.submitter && e.submitter.value === "email") {
-    window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("New project enquiry from " + f.name.value)}&body=${encodeURIComponent(body)}`;
-    toast("Opening your email app… ✉️");
-  } else {
-    sendWhatsApp(body);
-    toast("Opening WhatsApp… thank you! 🎉");
-  }
+  sendWhatsApp(body);
+  toast("WhatsApp is opening — tap Send to deliver your message ✅");
   f.reset();
 });
 
