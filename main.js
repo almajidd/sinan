@@ -122,7 +122,7 @@ function useFallbacks(root = document) {
    ========================================================= */
 const servicesGrid = $(".services__grid");
 servicesGrid.innerHTML = SERVICES.map((s, i) => `
-  <div class="s-item" data-reveal style="--d:${(i % 4) * 0.08}s">
+  <div class="s-item" data-reveal="flip" style="--d:${(i % 4) * 0.08}s">
     <button class="s-card" data-service="${i}" aria-label="Open ${s.title} details">
       <div class="s-card__top">
         <span class="s-card__icon">${svg(s.icon)}</span>
@@ -256,6 +256,10 @@ const revealIO = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
 
+// stagger children and footer blocks (adds animation hooks only, no content changes)
+$$(".tools .tool, .stats .stat").forEach((el) => el.style.setProperty("--k", [...el.parentNode.children].indexOf(el)));
+$$(".footer__brand, .footer__col").forEach((el, i) => { el.setAttribute("data-reveal", ""); el.style.setProperty("--d", i * 0.1 + "s"); });
+
 $$("[data-reveal], [data-split], .img-reveal, .fill-on-view").forEach((el) => revealIO.observe(el));
 
 /* =========================================================
@@ -335,15 +339,6 @@ if (!isTouch) {
 }
 
 /* =========================================================
-   Marquee tapes (speed reacts to scroll velocity)
-   ========================================================= */
-const tapes = $$(".tape__row").map((el) => {
-  el.innerHTML += el.innerHTML;               // duplicate for seamless loop
-  return { el, x: 0, dir: +el.dataset.dir, half: 0 };
-});
-const measureTapes = () => tapes.forEach((t) => (t.half = t.el.scrollWidth / 2));
-
-/* =========================================================
    Horizontal works section
    ========================================================= */
 const worksSec = $(".works");
@@ -377,7 +372,11 @@ $(".hero").addEventListener("mousemove", (e) => {
    Main animation loop
    ========================================================= */
 const progress = $(".progress");
-let lastY = scrollY, vel = 0, lastFill = -1;
+let lastY = scrollY, vel = 0, lastFill = -1, worksSkew = 0;
+const heroSec = $(".hero");
+const scaleSecs = $$("main > .section");
+const driftTitles = $$(".section h2.title");
+const workImgs = $$(".work__media img");
 
 function loop() {
   const y = scrollY;
@@ -404,18 +403,6 @@ function loop() {
     follower.style.transform = `translate3d(${ring.x}px, ${ring.y}px, 0)`;
   }
 
-  // marquee
-  if (!reduceMotion) {
-    const speed = 1 + Math.min(Math.abs(vel) * 0.25, 18);
-    tapes.forEach((t) => {
-      if (!t.half) return;
-      t.x -= speed * t.dir;
-      if (t.x <= -t.half) t.x += t.half;
-      if (t.x > 0) t.x -= t.half;
-      t.el.style.transform = `translate3d(${t.x}px,0,0)`;
-    });
-  }
-
   // hero mouse parallax
   heroMouse.x = lerp(heroMouse.x, heroMouse.tx, 0.06);
   heroMouse.y = lerp(heroMouse.y, heroMouse.ty, 0.06);
@@ -429,6 +416,20 @@ function loop() {
     p.y = center * p.speed;
     p.el.style.transform = `translate3d(0, ${p.y}px, 0)`;
   });
+
+  // extra scroll-linked effects
+  if (!reduceMotion) {
+    heroSec.style.setProperty("--hp", clamp(y / (innerHeight * 0.9), 0, 1).toFixed(3));
+    scaleSecs.forEach((s) => {
+      const r = s.getBoundingClientRect();
+      s.style.setProperty("--sp", clamp((innerHeight - r.top) / (innerHeight * 0.7), 0, 1).toFixed(3));
+    });
+    driftTitles.forEach((t) => {
+      const r = t.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > innerHeight + 100) return;
+      t.style.setProperty("--tp", clamp((r.top + r.height / 2 - innerHeight / 2) / innerHeight, -1, 1).toFixed(3));
+    });
+  }
 
   // about statement fill
   if (fillEl) {
@@ -445,8 +446,15 @@ function loop() {
   if (worksDist > 0) {
     const r = worksSec.getBoundingClientRect();
     const p = clamp(-r.top / (r.height - innerHeight), 0, 1);
+    const prevX = worksX;
     worksX = lerp(worksX, -p * worksDist, 0.09);
-    track.style.transform = `translate3d(${worksX.toFixed(2)}px,0,0)`;
+    worksSkew = reduceMotion ? 0 : lerp(worksSkew, clamp((worksX - prevX) * 0.12, -7, 7), 0.15);
+    track.style.transform = `translate3d(${worksX.toFixed(2)}px,0,0) skewX(${worksSkew.toFixed(2)}deg)`;
+    if (!reduceMotion) workImgs.forEach((img) => {
+      const r = img.parentNode.getBoundingClientRect();
+      if (r.right < 0 || r.left > innerWidth) return;
+      img.style.setProperty("--px", (clamp((r.left + r.width / 2 - innerWidth / 2) / innerWidth, -1, 1) * -14).toFixed(1) + "px");
+    });
     worksBar.style.transform = `scaleX(${(-worksX / worksDist).toFixed(4)})`;
     const idx = Math.min(WORKS.length, Math.max(1, Math.ceil((-worksX / worksDist) * WORKS.length)));
     if (idx !== lastWorkIdx) { worksCurrent.textContent = pad2(idx); lastWorkIdx = idx; }
@@ -600,7 +608,6 @@ $$(".field input, .field textarea").forEach((i) =>
    ========================================================= */
 function onResize() {
   layoutWorks();
-  measureTapes();
 }
 window.addEventListener("resize", onResize);
 window.addEventListener("load", onResize);

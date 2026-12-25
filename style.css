@@ -230,14 +230,15 @@ body::after {
 
 /* ---------- 8. Scroll reveal animations ---------- */
 [data-reveal] {
-  opacity: 0; transform: translateY(60px);
-  transition: opacity 1s var(--ease), transform 1.2s var(--ease);
+  opacity: 0; transform: translateY(60px); filter: blur(8px);
+  transition: opacity 1s var(--ease), transform 1.2s var(--ease), filter 1s var(--ease);
   transition-delay: var(--d, 0s);
 }
+[data-reveal="flip"] { transform: perspective(1000px) rotateX(-38deg) translateY(90px); transform-origin: 50% 0; }
 [data-reveal="left"] { transform: translateX(-70px); }
 [data-reveal="right"] { transform: translateX(70px); }
 [data-reveal="scale"] { transform: scale(0.6) rotate(-10deg); }
-[data-reveal].in-view { opacity: 1; transform: none; }
+[data-reveal].in-view { opacity: 1; transform: none; filter: none; }
 
 /* word-by-word heading reveal */
 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
@@ -436,21 +437,6 @@ body.loaded .chip { opacity: 1; }
   background: var(--accent); animation: drop 1.8s var(--ease) infinite;
 }
 @keyframes drop { 0% { transform: translateY(-100%); } 100% { transform: translateY(260%); } }
-
-/* ---------- 10. Marquee tapes ---------- */
-.tapes { position: relative; padding: 5rem 0; overflow: hidden; }
-.tape { overflow: hidden; padding: 1.3rem 0; }
-.tape--a { background: var(--accent); color: #0a0a0b; transform: rotate(-3deg) scale(1.05); position: relative; z-index: 2; }
-.tape--b { background: var(--bg-3); transform: rotate(2.5deg) scale(1.05); margin-top: -3.2rem; border-block: 1px solid var(--line); }
-.tape__row { display: flex; width: max-content; will-change: transform; }
-.tape__row span {
-  display: inline-flex; align-items: center; gap: 2.4rem; padding-right: 2.4rem;
-  font-family: var(--f-display); font-weight: 700; text-transform: uppercase;
-  font-size: clamp(1.6rem, 3.8vw, 3.2rem); line-height: 1; white-space: nowrap;
-}
-.tape__row i { font-style: normal; display: inline-block; animation: spin 6s linear infinite; }
-.tape--b span { color: transparent; -webkit-text-stroke: 1px rgba(243, 239, 231, 0.55); }
-.tape--b i { color: var(--accent); -webkit-text-stroke: 0; }
 
 /* ---------- 11. ABOUT ---------- */
 .about__statement {
@@ -826,9 +812,30 @@ body.loaded .chip { opacity: 1; }
   .services__cta-icon { margin-left: 0; }
   .modal { padding: 0.75rem; }
   .modal__meta { grid-template-columns: 1fr; }
-  .tape--b { margin-top: -2.4rem; }
   .form-actions .btn { width: 100%; }
 }
+
+/* ---------- Extra scroll animations ---------- */
+/* hero drifts apart and fades as you scroll away */
+.hero__content { translate: 0 calc(var(--hp, 0) * -120px); filter: opacity(max(0, calc(1 - var(--hp, 0) * 1.1))); }
+.hero__visual { translate: 0 calc(var(--hp, 0) * 80px); scale: calc(1 - var(--hp, 0) * 0.1); }
+.hero__bottom { filter: opacity(max(0, calc(1 - var(--hp, 0) * 2))); }
+.hero__bg { scale: calc(1 + var(--hp, 0) * 0.3); }
+
+/* sections grow into place as they enter */
+main > .section { scale: calc(0.93 + var(--sp, 1) * 0.07); transform-origin: 50% 0; }
+
+/* big headings slide sideways with the scroll */
+.section h2.title { translate: calc(var(--tp, 0) * min(70px, 5vw)) 0; }
+
+/* tool chips and stats pop in one after another */
+.tools:not(.in-view) .tool, .stats:not(.in-view) .stat { opacity: 0; }
+.tools.in-view .tool { animation: popIn 0.8s var(--ease) both; animation-delay: calc(0.45s + var(--k, 0) * 0.07s); }
+.stats.in-view .stat { animation: popIn 0.9s var(--ease) both; animation-delay: calc(0.35s + var(--k, 0) * 0.1s); }
+@keyframes popIn { from { opacity: 0; translate: 0 30px; scale: 0.85; } to { opacity: 1; translate: 0 0; scale: 1; } }
+
+/* work images glide inside their frames */
+.work__media img { translate: var(--px, 0px) 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; transition-delay: 0s !important; }
